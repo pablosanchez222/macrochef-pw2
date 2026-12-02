@@ -312,6 +312,3 @@ document.querySelectorAll('.js-confirm-delete').forEach((form) => {
         }
     });
 });
-</script>
-
-<?php require_once __DIR__ . '/../src/footer.php'; ?>

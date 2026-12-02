@@ -10,8 +10,9 @@ $currentPage = basename($_SERVER['PHP_SELF']);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($pageTitle) ?> - MacroChef</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
 </head>
-<body class="bg-light d-flex flex-column min-vh-100">
+<body class="d-flex flex-column min-vh-100">
     <header>
         <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
             <div class="container">
@@ -24,7 +25,13 @@ $currentPage = basename($_SERVER['PHP_SELF']);
                         <li class="nav-item">
                             <a class="nav-link <?= $currentPage === 'index.php' ? 'active' : '' ?>" href="index.php">Home</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link <?= $currentPage === 'settings.php' ? 'active' : '' ?>" href="settings.php">Daily Goal</a>
+                        </li>
                         <?php if (is_logged_in()): ?>
+                            <li class="nav-item">
+                                <a class="nav-link <?= $currentPage === 'my_recipes.php' ? 'active' : '' ?>" href="my_recipes.php">My Recipes</a>
+                            </li>
                             <li class="nav-item">
                                 <a class="nav-link <?= $currentPage === 'recipe_form.php' ? 'active' : '' ?>" href="recipe_form.php">+ New Recipe</a>
                             </li>
