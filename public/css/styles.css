@@ -1,5 +1,65 @@
+/* public/css/styles.css - Tema MacroChef personalizado, accesibilidad e impresión */
+
+:root {
+    --mc-dark: #1b4332;
+    --mc-primary: #2d6a4f;
+    --mc-primary-hover: #1b4332;
+    --mc-bg: #f6f8f6;
+    --mc-focus: #f4a261;
+}
+
 body {
-    background-color: #f8f9fa;
+    background-color: var(--mc-bg);
+    color: #1f2933;
+}
+
+/* Barra superior y pie de página en verde bosque */
+.mc-navbar,
+.mc-footer {
+    background-color: var(--mc-dark);
+}
+
+/* Foco visible al navegar con el teclado (Regla de accesibilidad) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--mc-focus);
+    outline-offset: 2px;
+}
+
+/* Personalización de botones y etiquetas de Bootstrap */
+.btn-primary {
+    background-color: var(--mc-primary);
+    border-color: var(--mc-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--mc-primary-hover);
+    border-color: var(--mc-primary-hover);
+}
+
+.btn-outline-primary {
+    color: var(--mc-primary);
+    border-color: var(--mc-primary);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--mc-primary);
+    border-color: var(--mc-primary);
+    color: #fff;
+}
+
+.badge.bg-primary {
+    background-color: var(--mc-primary) !important;
+}
+
+/* Tarjetas redondeadas y animación al pasar el ratón */
+.card {
+    border-radius: 12px;
+    border: 1px solid #e2e8e4;
 }
 
 .recipe-card {
@@ -8,11 +68,13 @@ body {
 
 .recipe-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.12) !important;
+    box-shadow: 0 0.5rem 1rem rgba(27, 67, 50, 0.15) !important;
 }
 
+/* Etiqueta Nutricional estilo supermercado */
 .nutrition-label {
     border: 2px solid #000;
+    border-radius: 8px;
     padding: 1rem;
     background-color: #fff;
     font-family: Arial, Helvetica, sans-serif;
@@ -38,6 +100,7 @@ body {
     border-bottom: 5px solid #000;
 }
 
+/* Reglas para imprimir */
 @media print {
     header,
     footer,

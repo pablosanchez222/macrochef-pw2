@@ -14,7 +14,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 </head>
 <body class="d-flex flex-column min-vh-100">
     <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <nav class="navbar navbar-expand-lg navbar-dark mc-navbar">
             <div class="container">
                 <a class="navbar-brand fw-bold" href="index.php">MacroChef</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
