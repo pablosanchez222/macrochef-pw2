@@ -1,5 +1,4 @@
 <?php
-// src/header.php - Cabecera y barra de navegación reutilizable
 $pageTitle = $pageTitle ?? 'MacroChef';
 $currentPage = basename($_SERVER['PHP_SELF']);
 ?>

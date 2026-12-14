@@ -92,7 +92,6 @@ $carbsPerServing = $totalCarbs / $servings;
 $fatPerServing = $totalFat / $servings;
 $costPerServing = $totalCost / $servings;
 
-// Leer la cookie de objetivo diario de calorías (por defecto 2000 kcal)
 $dailyGoal = isset($_COOKIE['daily_kcal_goal']) ? (int)$_COOKIE['daily_kcal_goal'] : 2000;
 if ($dailyGoal < 800 || $dailyGoal > 6000) {
     $dailyGoal = 2000;

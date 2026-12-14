@@ -2,7 +2,6 @@
 require_once __DIR__ . '/../src/db.php';
 require_once __DIR__ . '/../src/helpers.php';
 
-// Solo puede entrar el Admin (si entra un usuario normal le da error 403)
 require_admin();
 
 $allowedSupermarkets = ['Generic', 'Lidl', 'Maxima', 'Rimi', 'Iki'];
@@ -21,7 +20,6 @@ $formData = [
     'allergen_info' => 'None',
 ];
 
-// Si pulsaste "Edit", cargamos ese ingrediente en el formulario
 if ($editId > 0 && $_SERVER['REQUEST_METHOD'] === 'GET') {
     $stmt = $pdo->prepare('SELECT * FROM ingredients WHERE id = ?');
     $stmt->execute([$editId]);
@@ -33,7 +31,6 @@ if ($editId > 0 && $_SERVER['REQUEST_METHOD'] === 'GET') {
     }
 }
 
-// Procesar Crear, Editar o Borrar
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
     $action = $_POST['action'] ?? '';
@@ -81,7 +78,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'allergen_info' => $allergen,
         ];
 
-        // Validaciones en el servidor
         if (strlen($name) < 2 || strlen($name) > 100) {
             $errors['name'] = 'Name must be between 2 and 100 characters.';
         }
@@ -303,12 +299,4 @@ require_once __DIR__ . '/../src/header.php';
     </div>
 </div>
 
-<script>
-document.querySelectorAll('.js-confirm-delete').forEach((form) => {
-    form.addEventListener('submit', (event) => {
-        const itemName = form.dataset.item || 'this ingredient';
-        if (!confirm(`Are you sure you want to delete "${itemName}"?`)) {
-            event.preventDefault();
-        }
-    });
-});
+<?php require_once __DIR__ . '/../src/footer.php'; ?>

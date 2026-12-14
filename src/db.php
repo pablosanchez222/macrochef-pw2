@@ -1,5 +1,4 @@
 <?php
-// src/db.php - Conexión segura a MySQL usando PDO
 
 $host = '127.0.0.1';
 $dbname = 'macrochef_db';

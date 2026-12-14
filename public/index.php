@@ -2,10 +2,8 @@
 require_once __DIR__ . '/../src/db.php';
 require_once __DIR__ . '/../src/helpers.php';
 
-// Categorías para el desplegable del buscador
 $categories = $pdo->query('SELECT id, name FROM categories ORDER BY name ASC')->fetchAll();
 
-// Leer filtros enviados por GET
 $searchQuery = trim($_GET['q'] ?? '');
 $categoryId = isset($_GET['category_id']) ? (int)$_GET['category_id'] : 0;
 $maxTime = isset($_GET['max_time']) && $_GET['max_time'] !== '' ? (int)$_GET['max_time'] : 0;
@@ -73,7 +71,6 @@ require_once __DIR__ . '/../src/header.php';
     <div class="alert alert-success">Recipe deleted successfully.</div>
 <?php endif; ?>
 
-<!-- Buscador combinado con múltiples criterios y varias tablas -->
 <section class="card shadow-sm mb-4" aria-label="Search recipes">
     <div class="card-body">
         <form method="GET" action="index.php" class="row g-3 align-items-end">

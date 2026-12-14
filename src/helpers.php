@@ -1,5 +1,4 @@
 <?php
-// src/helpers.php - Sesiones seguras, protección XSS y tokens CSRF
 
 if (session_status() === PHP_SESSION_NONE) {
     session_set_cookie_params([
@@ -11,12 +10,10 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Escapar texto para evitar ataques XSS
 function e(string $text): string {
     return htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
 }
 
-// Generar token secreto CSRF para proteger formularios
 function csrf_token(): string {
     if (empty($_SESSION['csrf_token'])) {
         $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
@@ -24,7 +21,6 @@ function csrf_token(): string {
     return $_SESSION['csrf_token'];
 }
 
-// Verificar el token CSRF cuando se envía un formulario
 function verify_csrf(): void {
     $token = $_POST['csrf_token'] ?? '';
     if (!hash_equals(csrf_token(), $token)) {
@@ -33,12 +29,10 @@ function verify_csrf(): void {
     }
 }
 
-// Comprobar si hay un usuario conectado
 function is_logged_in(): bool {
     return isset($_SESSION['user_id']);
 }
 
-// Bloquear páginas privadas si no has iniciado sesión
 function require_login(): void {
     if (!is_logged_in()) {
         header('Location: login.php');
@@ -46,7 +40,6 @@ function require_login(): void {
     }
 }
 
-// Bloquear páginas de administrador si no eres admin
 function require_admin(): void {
     require_login();
     if (($_SESSION['role'] ?? '') !== 'admin') {

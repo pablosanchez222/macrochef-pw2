@@ -2,14 +2,12 @@
 require_once __DIR__ . '/../src/db.php';
 require_once __DIR__ . '/../src/helpers.php';
 
-// Solo usuarios logueados pueden crear o editar recetas
 require_login();
 
 $recipeId = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 $isEdit = $recipeId > 0;
 $errors = [];
 
-// Cargar categorías e ingredientes del catálogo para los desplegables
 $categories = $pdo->query('SELECT id, name FROM categories ORDER BY name ASC')->fetchAll();
 $ingredients = $pdo->query('SELECT id, name, supermarket, price_per_100g FROM ingredients ORDER BY name ASC, supermarket ASC')->fetchAll();
 
@@ -27,7 +25,6 @@ $selectedRows = [
     ['ingredient_id' => '', 'grams' => ''],
 ];
 
-// Si estamos editando (?id=X), comprobamos que exista y que sea tuya (o seas Admin)
 if ($isEdit) {
     $stmt = $pdo->prepare('SELECT * FROM recipes WHERE id = ?');
     $stmt->execute([$recipeId]);
@@ -71,7 +68,6 @@ if ($isEdit) {
     }
 }
 
-// Procesar el envío del formulario
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
 
@@ -113,7 +109,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors['ingredients'] = 'Please add at least one ingredient.';
     }
 
-    // Validaciones en el servidor
     if (strlen($formData['title']) < 3 || strlen($formData['title']) > 120) {
         $errors['title'] = 'Title must be between 3 and 120 characters.';
     }
@@ -308,7 +303,6 @@ require_once __DIR__ . '/../src/header.php';
     </div>
 </div>
 
-<!-- Plantilla invisible que usa JavaScript para añadir filas nuevas de ingredientes -->
 <template id="ingredient-row-template">
     <div class="row g-2 mb-2 align-items-center ingredient-row">
         <div class="col-sm-7">

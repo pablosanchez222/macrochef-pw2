@@ -37,12 +37,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors['confirm_password'] = 'Passwords do not match.';
     }
 
-    // Seguridad: solo permitimos registrarse como 'user' o 'student' (nunca 'admin')
     if (!in_array($role, ['user', 'student'], true)) {
         $errors['role'] = 'Invalid account plan selected.';
     }
 
-    // Comprobar si el usuario o el correo ya existen
     if (empty($errors)) {
         $stmt = $pdo->prepare('SELECT id FROM users WHERE username = ? OR email = ?');
         $stmt->execute([$username, $email]);
@@ -51,7 +49,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // Si todo es válido, encriptar contraseña y guardar en MySQL
     if (empty($errors)) {
         $hash = password_hash($password, PASSWORD_DEFAULT);
         $stmt = $pdo->prepare('INSERT INTO users (username, email, password_hash, role) VALUES (?, ?, ?, ?)');
